@@ -47,6 +47,48 @@ Reveal.initialize({
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.min.js"></script>
 ```
 
+### モバイル対応（必須）
+
+#### viewport設定
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+```
+
+#### 横向き推奨メッセージ（body直後に追加）
+```html
+<div id="rotate-message" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #1a1a1a; color: white; z-index: 9999; justify-content: center; align-items: center; flex-direction: column; text-align: center; font-family: 'Noto Sans JP', sans-serif;">
+  <div style="font-size: 48px; margin-bottom: 20px;">📱↔️</div>
+  <div style="font-size: 18px; font-weight: 700;">横向きでご覧ください</div>
+  <div style="font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 8px;">Please rotate your device</div>
+</div>
+<script>
+function checkOrientation() {
+  var msg = document.getElementById('rotate-message');
+  if (window.innerWidth < 768 && window.innerHeight > window.innerWidth) {
+    msg.style.display = 'flex';
+  } else {
+    msg.style.display = 'none';
+  }
+}
+window.addEventListener('resize', checkOrientation);
+window.addEventListener('orientationchange', checkOrientation);
+checkOrientation();
+</script>
+```
+
+#### モバイル向けCSS（style内に追加）
+```css
+@media (max-width: 768px) {
+  .reveal { font-size: 18px; }
+  .reveal h1 { font-size: 2em; }
+  .reveal h2 { font-size: 1.3em; }
+  .reveal .slides section { padding: 30px 40px; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .grid-5 { grid-template-columns: 1fr 1fr 1fr; }
+  .screenshot { max-height: 250px; }
+}
+```
+
 ### フォント
 ```css
 @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
